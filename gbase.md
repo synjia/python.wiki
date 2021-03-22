@@ -31,7 +31,7 @@ python连接gbase异常
 ```
     def get_isolation_level(self, connection):
         cursor = connection.cursor()
-        if self._is_mysql and self.server_version_info >= (**11**, 7, 20):
+        if self._is_mysql and self.server_version_info >= (11, 7, 20):
             cursor.execute("SELECT @@transaction_isolation")
         else:
             cursor.execute("SELECT @@tx_isolation")
