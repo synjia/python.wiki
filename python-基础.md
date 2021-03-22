@@ -16,6 +16,11 @@
 * python 三元表达式：h = a-b if a>b else a+b
 
 **************************************
+* any() & all():  
+Any()   :当传入空可迭代对象时返回False，当可迭代对象中有任意一个不为False，则返回True  
+All()    :当传入空可迭代对象时返回True，当可迭代对象中有任意一个不为True，则返回False 
+ 
+**************************************
 * python安装包：pip --default-timeout=100 install pyspark -i https://pypi.tuna.tsinghua.edu.cn/simple 
 
 **************************************
