@@ -1,14 +1,19 @@
 pandas
 ===
 
+df索引定位 改列名
+---
 * `df.iloc[[2]]`是按照index的序值，`df.loc[[2]]`是按照index的具体值
   
 * `df.iloc[1,list(df.columns).index('列名')]`，`df.loc[1,'列名']`选取具体哪行哪列  
- 
-* `orgin =  reviews_df.sort_values(["reviewerID","unixReviewTime"]).groupby("reviewerID",group_keys=False)` 排序分组  
 
-* `pd.to_datetime()`生成的时间带分秒，`df['just_date'] = df['dates'].dt.date` 可去除分秒  
+* 重命名rename: `df= df.rename(index={前:后}，columns={前:后})` 须返回df  
 
+* `df=df.reset_index(drop=True)`#重置索引并删除原索引 聚合函数后`df.reset_index()`即可去除复合索引  
+
+
+df计算
+---
 * 算分位数：  
   pandas 和 numpy中都有计算分位数的方法，pandas中是quantile，numpy中是percentile  
   `grouped=data.groupby(['id_1','id_2'])` #用quantile计算第40%的分位数 `grouped['gmv'].quantile(0.4)`  
@@ -19,15 +24,23 @@ pandas
 
 * 保留2位小时`.map(lambda x:(round(100*x))/100)`   
 
-* python 判断变量不为None     `if x is not None`  
-
-* `df.fillna(value={'列名'：值},inplace=True)`立即替换  
-
-* 去重`df.drop_duplicates(inplace = True)`  
-
-* 替换null/nan `jnc_merge.fillna(value={'ss':0,'holiday_ss':0},inplace=True)`  
+* `pd.to_datetime()`生成的时间带分秒，`df['just_date'] = df['dates'].dt.date` 可去除分秒  
 
 * kmeans聚类单列数据 `np.array(jnc_merge['ss'],np.float).reshape(-1,1)`  
+
+* pandas多列apply : `df['Value'] = df.apply(lambda row: my_test(row['a'], row['c']), axis=1)`  
+
+df分组，聚合，排序
+---
+ 
+* 对一列聚合`df_agg=df.groupby(['od','res_class','seat_type_code'],as_index=False)['result'].agg(['mean','median'])`  
+
+* `orgin =  reviews_df.sort_values(["reviewerID","unixReviewTime"]).groupby("reviewerID",group_keys=False)` 排序分组  
+  
+df list 变形
+---
+
+* Pandas列 返回list `df['A'].unique()` 或者`df['A'].tolist()`  
 
 * Pandas dataframe 变list `df.values.tolist()`  
   a list 转化成array矩阵 `np.array(result).T`  
@@ -35,9 +48,56 @@ pandas
   c 把Pandas中的dataframe转成numpy中的array 使用 `df=df.values`    
 
 * `numpy.reshape(-1,1)` reshape(行数，列数) 如果其中一个为-1，Numpy会根据剩下的维度计算出数组的另外一个shape属性值  
-
-* pandas多列apply : `df['Value'] = df.apply(lambda row: my_test(row['a'], row['c']), axis=1)`  
-
+  
+df 读写
+---
 * Dataframe 保存本地csv `dt.to_csv('C:/Users/think/Desktop/Result.csv',columns=['name'])`  
 
-* `print(temp_df.isnull().values.any())`#判断df是否有nan  
+*  连接pg数据库
+```
+from sqlalchemy import create_engine
+pgengine=create_engine('postgresql+psycopg2://user:password@198.218.x.x/ttrms_db')
+pg_query="selecto,d,inflection_points from inflection_point where year=2019;"
+pg_df=pd.read_sql_query(pg_query,pgengine)
+```
+*  连接gbase/MySQL数据库  
+```
+engine=create_engine('mysql+pymysql://user:password@198.218.x.x:5258/rmdssdb?charset=utf8')
+df_od=pd.read_sql_query(sql_od,engine)
+```
+
+df去重
+---
+* 使用pandas自带的dropna()方法：  
+  删除表中某行全部为NaN的行 `nonan_df = df.dropna(axis=0, how='all')`  
+  删除表中某行含有任何NaN的行 `nonan_df = df.dropna(axis=0, how='any')`  
+
+* 使用pandas自带的drop_duplicates方法：  
+  去掉UNIT_ID和KPI_ID列中重复的行，并保留重复出现的行中第一次出现的行   
+  `norepeat_df = df.drop_duplicates(subset=['A_ID', 'B_ID'], keep='first') `     
+  当keep=False时，就是去掉所有的重复行    
+  当keep=‘first’时，就是保留第一次出现的重复行   
+  当keep=’last’时就是保留最后一次出现的重复行。   
+  （注意，这里的参数是字符串，要加引号！！！） 
+
+* 立即去重`df.drop_duplicates(inplace = True)`  
+ 
+na,null处理 判断
+---
+* `df.fillna(value={'列名'：值},inplace=True)`立即替换  
+
+* 替换null/nan `jnc_merge.fillna(value={'ss':0,'holiday_ss':0},inplace=True)`  
+
+* `print(temp_df.isnull().values.any())`#判断df是否有nan
+
+* python 判断变量不为None     `if x is not None`  
+
+* `df=df.replace([np.inf,-np.inf],-2)`  替换正负无限大为某值  
+
+* isalnum()必须是数字和字母的混合，字符串有空格也是返回False  
+  isalpha()不区分大小写  全是字母返回True  
+  isdigit()字符串全是数字返回True  
+
+
+
+
