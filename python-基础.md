@@ -27,4 +27,27 @@ All()    :当传入空可迭代对象时返回True，当可迭代对象中有任
 * python导包：   
 a 使用同文件夹下文件的类  from .data_cal_ODSplitContex import  ODSplitContex  
 b python相对文件路径 .  上一级路径 ..  上上一级路径...  
-c Python 入口文件main.py不能 用相对路径导包  
+c Python 入口文件main.py不能 用相对路径导包
+  
+**************************************
+* copy & deepcopy:  
+Deepcopy() 是copy.deepcopy()  和copy(deep=True)是一样的，copy deep参数默认True   
+pandas那个链式赋值警告，df单一类型返回视图，多类型返回副本，要修改子df 最好手动copy（默认True）  
+
+**************************************
+* Python 表达式运算级别顺序:  
+ 1 Lambda  #运算优先级最低  
+ 2 逻辑运算符: or  
+ 3 逻辑运算符: and  
+ 4 逻辑运算符:not  
+ 5 成员测试: in, not in  
+ 6 同一性测试: is, is not  
+ 7 比较: <,<=,>,>=,!=,==  
+ 8 按位或: |  
+ 9 按位异或: ^  
+10 按位与: &  
+11 移位: << ,>>  
+12 加法与减法: + ,-  
+13 乘法、除法与取余: *, / ,%  
+14 正负号: +x,-x  
+从上到下运算优先级上升  
