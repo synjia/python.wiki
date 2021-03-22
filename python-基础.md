@@ -24,4 +24,5 @@
 * python导包： 
 	1. 使用同文件夹下文件的类  from .data_cal_ODSplitContex import  ODSplitContex
 	2. python相对文件路径 .  上一级路径 ..  上上一级路径…
+
         3. Python 入口文件main.py不能 用相对路径导包
