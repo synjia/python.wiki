@@ -23,6 +23,8 @@ All()    :当传入空可迭代对象时返回True，当可迭代对象中有任
 **************************************
 * python安装包：pip --default-timeout=100 install pyspark -i https://pypi.tuna.tsinghua.edu.cn/simple 
 
+* python安装下载包：a 下载whl文件 b 打开‘Anaconda Command Prompt‘ c 命令行窗口pip安装:`pip install 路径+whl文件名`  
+
 **************************************
 * python导包：   
 a 使用同文件夹下文件的类  from .data_cal_ODSplitContex import  ODSplitContex  
