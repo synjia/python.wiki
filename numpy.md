@@ -22,3 +22,7 @@ np.where(nums > 255, 255, nums)
 np.putmask(arr, arr > 255, 255)  
 
 ***
+Numpy 运算
+---
+1.input_data=np.log(input_data)#log不带数字默认ln 参数有底数，数字或数组  
+2.numpy.std(a, axis=None, dtype=None, out=None, ddof=0, keepdims=<no value>)  被除数是 len(data)-ddof  
