@@ -19,7 +19,7 @@
 * python安装包：pip --default-timeout=100 install pyspark -i https://pypi.tuna.tsinghua.edu.cn/simple 
 
 **************************************
-* python导包： 
+* python导包：   
 a 使用同文件夹下文件的类  from .data_cal_ODSplitContex import  ODSplitContex  
 b python相对文件路径 .  上一级路径 ..  上上一级路径...  
 c Python 入口文件main.py不能 用相对路径导包  
