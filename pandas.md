@@ -84,6 +84,7 @@ pg_df=pd.read_sql_query(pg_query,pgengine)
 from sqlalchemy import create_engine
 engine=create_engine('mysql+pymysql://user:password@198.218.x.x:5258/rmdssdb?charset=utf8')
 df_od=pd.read_sql_query(sql_od,engine)
+df_od.to_sql(table_name, engine, if_exists=if_exists, index=False, chunksize=100)
 
 import pymysql
 def save_origin_data(df, table_name):
@@ -96,8 +97,11 @@ def save_origin_data(df, table_name):
     key_sql = ','.join(df.keys())
     values = df.values.tolist()
     value_sql = ','.join(['%s'] * df.shape[1])
-    insert_data_str = """ insert into %s (%s) values (%s)""" % (table_name, key_sql, value_sql)
-    cursor.executemany(insert_data_str, values)#插入多行
+    insert_data_str = """ insert into %s (%s) values (%s)""" % (table_name, key_sql, value_sql)#单纯插入多行
+    update_insert_data_str=""" insert into %s (%s) values (%s) ON DUPLICATE KEY UPDATE""" % (table_name, key_sql, value_sql)
+    update_str = ','.join([" {key} = VALUES({key})".format(key=key) for key in keys])
+    update_insert_data_str += update_str#存在则更新无则新增
+    cursor.executemany(insert_data_str, values)
     db.commit()
     cursor.close()
     db.close()
