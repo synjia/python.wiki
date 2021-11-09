@@ -20,7 +20,9 @@ apply
 4.result_type=None：{‘expand’, ‘reduce’, ‘broadcast’, None}, 默认 None,expand类似列表转为列，reduce返回序列与expand相反，broadcast保留df原始形状，原索引和列会保留  
 5.args=()：func 位置参数；**kwds：func 关键字参数
 ```
-
+def last_check(df, template_df):
+    pass
+df = df.apply(last_check, template_df=template_df, axis=1)
 ```
 
 series
@@ -57,5 +59,5 @@ GroupBy.apply(func, *args, **kwargs)
 3.传递给 apply 的函数必须将 dataframe 作为其第一个参数并返回 dataframe、Series或 scalar。apply将负责将结果重新组合到一个数据帧或序列中.是一种高度灵活的分组方法  
 4.缺点是使用它可能比使用 agg 或transform 等更具体的方法慢很多。  
 ```
-
+df.groupby(by=['A']).agg({'C':[np.mean, 'sum'], 'D':['count',np.std]})
 ```  
