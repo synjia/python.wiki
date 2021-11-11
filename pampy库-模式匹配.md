@@ -19,6 +19,7 @@ def get_pet(n):
 
 for i in range(0, 10):
     print(get_pet(i))
+
 ```
 
 模式匹配用于dataframe
@@ -46,4 +47,24 @@ def test(df, a):
 dffff=dff.apply(test,a=10, axis=1)
 dffff['ne']=dffff.index+1
 print(dffff)
+```
+
+正则与模式匹配
+---
+```
+from pampy import match, _
+import re
+
+def get_brand(input):
+    return match(input,
+                 re.compile("T[HIN]{0,3}K-本$"), "联想（THINKPAD）",
+                 re.compile("T[HIN]{0,3}K-[台一体]{1,2}$"), "联想（THINKCENTRE）",
+                 re.compile("联想-[\u2E80-\u9FFF]{1,2}$"), "联想（LENOVO）",
+                 re.compile("DELL-[\u2E80-\u9FFF]{1,2}$"), "戴尔 DELL",
+                 re.compile("HP-[\u2E80-\u9FFF]{1,2}$"), "惠普 HP",
+                 re.compile("ACER-[\u2E80-\u9FFF]{1,2}$"), "宏碁 ACER",
+                 re.compile("ASUS-[\u2E80-\u9FFF]{1,2}$"), "华硕 ASUS",
+                 _,'error')
+
+print(get_brand("TK-台"))
 ```
